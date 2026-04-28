@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>企業流程測驗｜版本 B</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7F3EE;
+  --surface:#FFFFFF;
+  --surface2:#FAF7F4;
+  --border:#E4D8C8;
+  --border2:#D0BFA8;
+  --accent:#D4A574;
+  --accent-d:#B8895A;
+  --accent-l:rgba(212,165,116,.1);
+  --accent-l2:rgba(212,165,116,.18);
+  --text:#1C1714;
+  --text2:#6B5E52;
+  --text3:#9E8E80;
+  --green:#2D8A4E;--greenl:rgba(45,138,78,.1);
+  --red:#C0392B;--redl:rgba(192,57,43,.1);
+  --blue:#2563EB;--bluel:rgba(37,99,235,.1);
+  --yellow:#B45309;--yellowl:rgba(180,83,9,.1);
+  --r:8px;--ff:'Noto Sans TC',sans-serif;--mono:'DM Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--ff);min-height:100vh}
+
+#login{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  padding:2rem;
+  background:linear-gradient(160deg,#FFF8F0 0%,#F7F3EE 60%,#EFE8DC 100%);
+}
+.lcard{
+  width:100%;max-width:480px;background:var(--surface);
+  border:1px solid var(--border);border-radius:16px;
+  box-shadow:0 4px 24px rgba(180,140,90,.1);
+  padding:3rem 2.5rem;
+}
+.lbadge{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;
+  color:var(--accent-d);text-transform:uppercase;
+  border:1px solid var(--accent);background:var(--accent-l);
+  padding:4px 14px;border-radius:20px;margin-bottom:1.75rem;
+}
+.lbadge-dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.ltitle{font-size:28px;font-weight:700;line-height:1.25;color:var(--text);margin-bottom:.4rem}
+.lsub{font-size:14px;color:var(--text2);margin-bottom:2rem;line-height:1.75}
+.info-row{display:flex;gap:.75rem;margin-bottom:1.75rem}
+.ipill{
+  flex:1;background:var(--surface2);border:1px solid var(--border);
+  border-radius:var(--r);padding:.75rem 1rem;text-align:center;
+}
+.ipill .v{font-size:20px;font-weight:700;color:var(--accent);font-family:var(--mono)}
+.ipill .l{font-size:11px;color:var(--text3);margin-top:3px}
+.ver-box{
+  background:var(--accent-l);border:1.5px solid var(--accent);
+  border-radius:var(--r);padding:.9rem 1.1rem;
+  display:flex;align-items:center;gap:.75rem;margin-bottom:1.75rem;
+}
+.ver-circle{
+  width:36px;height:36px;border-radius:50%;background:var(--accent);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:16px;color:#fff;flex-shrink:0;
+}
+.ver-info .ver-label{font-size:12px;color:var(--text3)}
+.ver-info .ver-name{font-size:15px;font-weight:700;color:var(--accent-d)}
+.flabel{font-size:12px;color:var(--text2);letter-spacing:.05em;margin-bottom:7px;font-weight:500}
+.finput{
+  width:100%;background:var(--surface);border:1.5px solid var(--border2);
+  color:var(--text);font-family:var(--ff);font-size:16px;
+  padding:11px 15px;border-radius:var(--r);outline:none;transition:border-color .2s;
+}
+.finput:focus{border-color:var(--accent)}
+.sbtn{
+  width:100%;margin-top:1.25rem;padding:13px;
+  background:var(--accent);color:#fff;font-family:var(--ff);
+  font-size:15px;font-weight:700;border:none;border-radius:var(--r);
+  cursor:pointer;letter-spacing:.03em;transition:background .2s,box-shadow .2s;
+  box-shadow:0 2px 10px rgba(212,165,116,.4);
+}
+.sbtn:hover{background:var(--accent-d);box-shadow:0 4px 16px rgba(184,137,90,.5)}
+.sbtn:active{transform:scale(.98)}
+.sbtn:disabled{background:var(--border);color:var(--text3);cursor:not-allowed;box-shadow:none}
+
+#exam{display:none;min-height:100vh}
+.eheader{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,.95);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+  padding:.7rem 2rem;display:flex;align-items:center;justify-content:space-between;
+}
+.ehl{display:flex;align-items:center;gap:.875rem}
+.elogo{font-family:var(--mono);font-size:12px;color:var(--accent-d);letter-spacing:.12em;font-weight:500}
+.e-ver{
+  font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;letter-spacing:.08em;
+  background:var(--accent-l);color:var(--accent-d);border:1px solid var(--accent);
+}
+.e-name{
+  background:var(--surface2);border:1px solid var(--border);
+  padding:4px 12px;border-radius:20px;font-size:13px;color:var(--text2);
+}
+.e-name span{color:var(--text);font-weight:500}
+.twrap{display:flex;align-items:center;gap:.5rem}
+.tdot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:blink 1.2s infinite}
+.tdot.warn{background:var(--yellow)}.tdot.danger{background:var(--red)}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.tnum{font-family:var(--mono);font-size:20px;font-weight:500;color:var(--text);min-width:54px;text-align:right}
+.tnum.warn{color:var(--yellow)}.tnum.danger{color:var(--red)}
+
+.ebody{max-width:1040px;margin:0 auto;padding:2rem 1.5rem 5rem}
+.prwrap{margin-bottom:2rem}
+.prtop{display:flex;justify-content:space-between;font-size:12px;color:var(--text3);margin-bottom:6px}
+.prbar{height:4px;background:var(--border);border-radius:2px}
+.prfill{height:100%;background:var(--accent);border-radius:2px;transition:width .35s}
+
+.secblock{margin-bottom:2.5rem}
+.sechead{
+  display:flex;align-items:center;gap:.75rem;margin-bottom:1.25rem;
+  padding-bottom:.75rem;border-bottom:2px solid var(--border);
+}
+.secnum{
+  font-family:var(--mono);font-size:11px;color:var(--accent-d);
+  background:var(--accent-l);border:1px solid var(--accent);
+  padding:2px 9px;border-radius:20px;font-weight:500;
+}
+.secname{font-size:15px;font-weight:700;color:var(--text)}
+.seccnt{font-size:12px;color:var(--text3);margin-left:auto}
+
+.ftw{overflow-x:auto;padding-bottom:.5rem}
+table.ft{border-collapse:separate;border-spacing:10px 6px;white-space:nowrap}
+.stb{padding:6px 12px;border-radius:7px;font-size:12px;font-weight:600;border:1.5px solid;text-align:center;display:inline-block}
+.syb{padding:4px 10px;border-radius:6px;font-size:12px;border:1.5px solid;text-align:center;display:inline-block;white-space:nowrap}
+.col{display:flex;flex-direction:column;align-items:center;gap:4px}
+.da{font-size:13px;color:var(--accent);line-height:1}
+.ar{color:var(--text3);font-size:15px}
+.dh{font-size:10px;color:var(--text3);text-align:center;margin-top:2px;max-width:110px;white-space:normal;line-height:1.4}
+.rn{font-size:10px;color:var(--red);font-weight:600}
+
+.sb-or{background:#FDF5EC;border-color:#D4A574;color:#8B5E30}
+.sb-fi{background:#FEF3EC;border-color:#EA7C3A;color:#8B3E10}
+.sb-gr{background:#EDF7F1;border-color:#2D8A4E;color:#1A5930}
+.sb-gy{background:#F3F4F6;border-color:#9CA3AF;color:#374151}
+.sb-pu{background:#F0EFFE;border-color:#7C72DC;color:#3730A3}
+.sb-bl{background:#EFF6FF;border-color:#3B82F6;color:#1E40AF}
+.sb-re{background:#FEF2F2;border-color:#EF4444;color:#991B1B}
+
+.blank{
+  padding:5px 8px;border-radius:6px;font-size:12px;text-align:center;
+  background:var(--accent-l);border:1.5px dashed var(--accent);
+  color:var(--text);outline:none;transition:all .2s;
+  font-family:var(--ff);width:90px;
+}
+.blank:focus{border-color:var(--accent-d);border-style:solid;background:var(--accent-l2)}
+.blank.ok{border-color:var(--green);border-style:solid;background:var(--greenl);color:var(--green)}
+.blank.no{border-color:var(--red);border-style:solid;background:var(--redl);color:var(--red)}
+.blank[readonly]{cursor:default}
+
+.subarea{text-align:center;margin-top:3rem}
+.subbtn{
+  padding:13px 56px;background:var(--accent);color:#fff;
+  font-family:var(--ff);font-size:15px;font-weight:700;border:none;
+  border-radius:var(--r);cursor:pointer;letter-spacing:.03em;
+  box-shadow:0 2px 12px rgba(212,165,116,.4);transition:all .2s;
+}
+.subbtn:hover{background:var(--accent-d);box-shadow:0 4px 18px rgba(184,137,90,.5)}
+.subbtn:disabled{background:var(--border);color:var(--text3);cursor:not-allowed;box-shadow:none}
+
+#result{
+  display:none;min-height:100vh;flex-direction:column;
+  align-items:center;justify-content:center;padding:2rem;
+  background:linear-gradient(160deg,#FFF8F0 0%,#F7F3EE 60%);
+}
+.rcard{
+  width:100%;max-width:520px;background:var(--surface);
+  border:1px solid var(--border);border-radius:16px;
+  box-shadow:0 4px 24px rgba(180,140,90,.12);
+  padding:3rem 2.5rem;text-align:center;
+}
+.rbig{font-family:var(--mono);font-size:72px;font-weight:500;color:var(--accent);line-height:1}
+.rden{font-size:16px;color:var(--text3);margin-top:.25rem}
+.rgrade{display:inline-block;margin-top:1rem;padding:6px 20px;border-radius:20px;font-weight:700;font-size:14px}
+.gs{background:var(--greenl);color:var(--green);border:1px solid rgba(45,138,78,.3)}
+.ga{background:var(--accent-l);color:var(--accent-d);border:1px solid rgba(212,165,116,.4)}
+.gb{background:var(--yellowl);color:var(--yellow);border:1px solid rgba(180,83,9,.3)}
+.gc{background:var(--redl);color:var(--red);border:1px solid rgba(192,57,43,.3)}
+.rbd{margin-top:2rem;background:var(--surface2);border-radius:var(--r);border:1px solid var(--border);padding:1.25rem;text-align:left}
+.brow{display:flex;justify-content:space-between;align-items:center;padding:.5rem 0;border-bottom:1px solid var(--border);font-size:13px}
+.brow:last-child{border-bottom:none}
+.blbl{color:var(--text2)}
+.bval{font-family:var(--mono);font-weight:500}
+.corrbox{margin-top:1.5rem;background:var(--surface2);border-radius:var(--r);border:1px solid var(--border);padding:1rem 1.25rem;text-align:left}
+.corrtitle{font-size:11px;color:var(--text3);letter-spacing:.08em;margin-bottom:.75rem;text-transform:uppercase;font-weight:500}
+.ci{display:flex;align-items:baseline;gap:.5rem;font-size:12px;margin-bottom:.5rem;flex-wrap:wrap}
+.cq{color:var(--text2);min-width:130px}
+.cy{color:var(--red);font-family:var(--mono)}
+.ca{color:var(--green);font-family:var(--mono)}
+.sn{font-size:12px;color:var(--text3);margin-top:.75rem}
+.retry{
+  margin-top:2rem;padding:11px 32px;background:transparent;
+  border:1.5px solid var(--border2);color:var(--text2);font-family:var(--ff);
+  font-size:14px;border-radius:var(--r);cursor:pointer;transition:all .2s;
+}
+.retry:hover{border-color:var(--accent);color:var(--accent-d)}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login">
+  <div class="lcard">
+    <div class="lbadge"><span class="lbadge-dot"></span>企業資訊系統測驗</div>
+    <div class="ltitle">流程系統<br>能力測驗</div>
+    <div class="lsub">涵蓋進貨、銷貨、進退、銷退四大流程<br>共 16 題，限時 15 分鐘</div>
+    <div class="info-row">
+      <div class="ipill"><div class="v">16</div><div class="l">題目數</div></div>
+      <div class="ipill"><div class="v">15:00</div><div class="l">限制時間</div></div>
+      <div class="ipill"><div class="v">4</div><div class="l">流程分區</div></div>
+    </div>
+    <div class="ver-box">
+      <div class="ver-circle">B</div>
+      <div class="ver-info">
+        <div class="ver-label">本次試卷版本</div>
+        <div class="ver-name">版本 B</div>
+      </div>
+    </div>
+    <div class="flabel">姓名</div>
+    <input class="finput" id="ni" type="text" placeholder="請輸入您的姓名" autocomplete="off" maxlength="20">
+    <button class="sbtn" id="sbtn" onclick="startExam()">開始考試</button>
+  </div>
+</div>
+
+<!-- EXAM -->
+<div id="exam">
+  <div class="eheader">
+    <div class="ehl">
+      <div class="elogo">ERP EXAM</div>
+      <div class="e-ver">版本 B</div>
+      <div class="e-name">考生：<span id="dn"></span></div>
+    </div>
+    <div class="twrap">
+      <div class="tdot" id="tdot"></div>
+      <div class="tnum" id="tnum">15:00</div>
+    </div>
+  </div>
+  <div class="ebody">
+    <div class="prwrap">
+      <div class="prtop"><span>作答進度</span><span id="ptxt">0 / 16 已填寫</span></div>
+      <div class="prbar"><div class="prfill" id="pfill" style="width:0%"></div></div>
+    </div>
+    <div id="qcontent"></div>
+    <div class="subarea">
+      <button class="subbtn" id="subbtn" onclick="submit()">送出答案</button>
+    </div>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div id="result">
+  <div class="rcard">
+    <div style="font-size:13px;color:var(--text3);letter-spacing:.05em">測驗完成 — 版本 B</div>
+    <div style="margin:1.5rem 0">
+      <div class="rbig" id="rscore">—</div>
+      <div class="rden" id="rden">/ 16 題</div>
+      <div class="rgrade" id="rgrade"></div>
+    </div>
+    <div class="rbd" id="rbd"></div>
+    <div class="corrbox" id="rcorr" style="display:none">
+      <div class="corrtitle">答錯的題目</div>
+      <div id="corrlist"></div>
+    </div>
+    <div class="sn" id="sn">成績儲存中…</div>
+    <button class="retry" onclick="location.reload()">重新作答</button>
+  </div>
+</div>
+
+<script>
+const H={
+  step:(c,t)=>`<div class="stb ${c}">${t}</div>`,
+  sys:(c,t)=>`<div class="syb ${c}">${t}</div>`,
+  b:(id,ph,w)=>`<input class="blank" id="${id}" placeholder="${ph}" style="width:${w||90}px">`,
+  da:`<div class="da">⇕</div>`,
+  h:(t)=>`<div class="dh">${t}</div>`,
+  rn:(t)=>`<div class="rn">${t}</div>`,
+  arr:`<td style="vertical-align:middle;padding:0 2px"><div class="ar">→</div></td>`,
+  col:(inner)=>`<td class="col" style="vertical-align:top;text-align:center">${inner}</td>`,
+};
+
+const FB_URL='https://benjemin-599aa-default-rtdb.asia-southeast1.firebasedatabase.app';
+
+// ── VERSION B QUESTIONS ──
+// 進貨×5：步驟2系統、步驟3庫存系統本身、步驟5帳款系統、步驟5發票系統、步驟6帳冊
+// 銷貨×5：綠界平台、步驟2帳款系統、步驟3發票系統、步驟4庫存系統、步驟6帳款系統
+// 銷退×3：步驟2訂單系統、步驟3發票系統、步驟4帳冊
+// 進退×3：步驟6庫存系統、步驟7發票系統、步驟8帳冊
+const SECTIONS=[
+  {num:'01',name:'進貨流程',count:5,
+   blanks:[
+     {id:'p1',label:'進貨 步驟2：對應系統',ans:'採購管理系統'},
+     {id:'p2',label:'進貨 步驟3：庫存系統',ans:'庫存管理系統'},
+     {id:'p3',label:'進貨 步驟5：帳款系統',ans:'應付管理系統'},
+     {id:'p4',label:'進貨 步驟5：發票系統',ans:'營業稅發票'},
+     {id:'p5',label:'進貨 步驟6：結帳帳冊',ans:'會計總帳'},
+   ],
+   html(){const {step:s,sys,b,da,h,rn,arr,col}=H;return `
+   <div class="ftw"><table class="ft"><tr>
+     ${col(`${s('sb-or','1. 進貨需求')}${da}${sys('sb-or','採購管理系統')}${h('報價單／請購單／採購單')}`)}
+     ${arr}
+     ${col(`${s('sb-or','2. 向供應商下單')}${da}${b('p1','？系統')}${h('報價單／請購單／採購單')}`)}
+     ${arr}
+     ${col(`${s('sb-fi','3. 驗收入庫')}${rn('★庫存數量增加')}
+       <div class="col">${b('p2','？管理系統')}${da}${sys('sb-or','採購管理系統')}${da}
+       ${sys('sb-gy','應付管理系統')}${da}${sys('sb-bl','會計總帳')}</div>
+       ${h('進貨單／退貨單／存貨入帳傳票')}`)}
+     ${arr}
+     ${col(`${s('sb-or','4. 發票驗證')}${da}${sys('sb-gy','應付管理系統')}${h('應付憑單')}`)}
+     ${arr}
+     ${col(`${s('sb-or','5. 應付帳款')}${da}
+       <div class="col">${b('p3','？管理系統')}${da}${b('p4','？發票系統')}${da}${sys('sb-bl','會計總帳')}</div>
+       ${h('應付帳款傳票')}`)}
+     ${arr}
+     ${col(`${s('sb-or','6. 付款')}${da}
+       <div class="col">${sys('sb-gy','應付管理系統')}${da}${b('p5','？帳冊',80)}</div>
+       ${h('付款傳票')}`)}
+   </tr></table></div>`;}
+  },
+  {num:'02',name:'銷貨流程',count:5,
+   blanks:[
+     {id:'s1',label:'銷貨 步驟1：內部系統',ans:'訂單管理系統'},
+     {id:'s2',label:'銷貨 步驟2：第三方平台',ans:'綠界'},
+     {id:'s3',label:'銷貨 步驟3：發票系統',ans:'營業稅發票'},
+     {id:'s4',label:'銷貨 步驟4：庫存系統',ans:'庫存管理系統'},
+     {id:'s5',label:'銷貨 步驟6：帳款系統',ans:'應收管理系統'},
+   ],
+   html(){const {step:s,sys,b,da,h,rn,arr,col}=H;return `
+   <div class="ftw"><table class="ft"><tr>
+     ${col(`${s('sb-or','1. 訂單成立')}${da}
+       ${sys('sb-or','MIXX 平台')}${da}
+       ${b('s1','？管理系統')}${h('訂單／發票')}`)}
+     ${arr}
+     ${col(`${s('sb-or','2. 開立發票')}${da}
+       ${b('s2','？平台',70)}${da}
+       ${sys('sb-or','訂單管理系統')}`)}
+     ${arr}
+     ${col(`${s('sb-or','3. 預收貨款')}${da}
+       <div class="col">${sys('sb-re','應收管理系統')}${da}${b('s3','？發票系統')}${da}${sys('sb-bl','會計總帳')}</div>
+       ${h('預收貨款傳票')}`)}
+     ${arr}
+     ${col(`${s('sb-fi','4. 發貨出庫')}${rn('★庫存數量減少')}
+       <div class="col">${b('s4','？管理系統')}${da}${sys('sb-or','訂單管理系統')}${da}${sys('sb-bl','會計總帳')}</div>
+       ${h('銷貨單／出貨單')}`)}
+     ${arr}
+     ${col(`${s('sb-or','5. 應收帳款')}${da}
+       <div class="col">${sys('sb-re','應收管理系統')}${da}${sys('sb-pu','營業稅發票')}${da}${sys('sb-bl','會計總帳')}</div>
+       ${h('應收帳款傳票')}`)}
+     ${arr}
+     ${col(`${s('sb-or','6. 收款')}${da}
+       <div class="col">${b('s5','？管理系統')}${da}${sys('sb-bl','會計總帳')}</div>
+       ${h('收款傳票')}`)}
+   </tr></table></div>`;}
+  },
+  {num:'03',name:'銷貨退回流程',count:3,
+   blanks:[
+     {id:'r1',label:'銷退 步驟2：訂單系統',ans:'訂單管理系統'},
+     {id:'r2',label:'銷退 步驟3：發票系統',ans:'營業稅發票'},
+     {id:'r3',label:'銷退 步驟4：結帳帳冊',ans:'會計總帳'},
+   ],
+   html(){const {step:s,sys,b,da,h,arr,col}=H;return `
+   <div class="ftw"><table class="ft"><tr>
+     ${col(`${s('sb-or','1. 訂單取消')}${sys('sb-or','MIXX 平台')}${h('+ 綠界')}`)}
+     ${arr}
+     ${col(`${s('sb-fi','2. 銷退單（客服）')}${da}
+       <div class="col">${b('r1','？管理系統')}<div class="rn">庫存數量增加</div>
+       ${sys('sb-gr','庫存管理系統')}${da}${sys('sb-bl','會計總帳')}</div>`)}
+     ${arr}
+     ${col(`${s('sb-or','3. 折讓單發票')}${da}${b('r2','？發票系統')}`)}
+     ${arr}
+     ${col(`${s('sb-or','4. 退款給客戶')}${da}
+       <div class="col">${sys('sb-re','應收管理系統')}${da}${b('r3','？帳冊',78)}</div>`)}
+   </tr></table></div>`;}
+  },
+  {num:'04',name:'進貨退回流程',count:3,
+   blanks:[
+     {id:'g1',label:'進退 步驟6：庫存系統',ans:'庫存管理系統'},
+     {id:'g2',label:'進退 步驟7：發票系統',ans:'營業稅發票'},
+     {id:'g3',label:'進退 步驟8：結帳帳冊',ans:'會計總帳'},
+   ],
+   html(){const {step:s,sys,b,da,arr,col,rn}=H;return `
+   <div class="ftw"><table class="ft"><tr>
+     ${col(`${s('sb-or','5. 採購退回')}`)}
+     ${arr}
+     ${col(`${s('sb-fi','6. 進退單（採購）')}${da}
+       <div class="col">${sys('sb-or','採購管理系統')}${rn('★庫存數量減少')}
+       ${b('g1','？管理系統')}${da}${sys('sb-bl','會計總帳')}</div>`)}
+     ${arr}
+     ${col(`${s('sb-or','7. 折讓單發票')}${da}${b('g2','？發票系統')}`)}
+     ${arr}
+     ${col(`${s('sb-or','8. 供應商退款給公司')}${da}
+       <div class="col">${sys('sb-gy','應付管理系統')}${da}${b('g3','？帳冊',78)}</div>`)}
+   </tr></table></div>`;}
+  }
+];
+
+// ── runtime ──
+const VER='B';
+let tmr=null,rem=900,examName='',t0=null,done=false;
+
+document.getElementById('ni').addEventListener('keydown',e=>{if(e.key==='Enter')startExam()});
+
+function startExam(){
+  try{
+    examName=document.getElementById('ni').value.trim();
+    if(!examName){alert('請輸入姓名後再開始');document.getElementById('ni').focus();return;}
+    t0=new Date();
+    document.getElementById('dn').textContent=examName;
+    document.getElementById('qcontent').innerHTML=SECTIONS.map(sec=>`
+      <div class="secblock">
+        <div class="sechead">
+          <span class="secnum">${sec.num}</span>
+          <span class="secname">${sec.name}</span>
+          <span class="seccnt">${sec.count} 題</span>
+        </div>
+        ${sec.html()}
+      </div>`).join('');
+    document.querySelectorAll('.blank').forEach(el=>el.addEventListener('input',updProg));
+    document.getElementById('login').style.display='none';
+    document.getElementById('exam').style.display='block';
+    startTimer();
+  }catch(err){
+    alert('啟動失敗：'+err.message);
+    console.error(err);
+  }
+}
+
+function getAllBlanks(){return SECTIONS.flatMap(s=>s.blanks)}
+
+function updProg(){
+  const all=getAllBlanks(),filled=all.filter(b=>document.getElementById(b.id)?.value.trim()).length;
+  document.getElementById('pfill').style.width=(filled/all.length*100)+'%';
+  document.getElementById('ptxt').textContent=filled+' / '+all.length+' 已填寫';
+}
+
+function startTimer(){
+  rem=900;updTmr();
+  tmr=setInterval(()=>{rem--;updTmr();if(rem<=0){clearInterval(tmr);submit(true);}},1000);
+}
+function updTmr(){
+  const m=Math.floor(rem/60),s=rem%60;
+  const el=document.getElementById('tnum'),dot=document.getElementById('tdot');
+  el.textContent=m+':'+String(s).padStart(2,'0');
+  el.className='tnum';dot.className='tdot';
+  if(rem<=60){el.classList.add('danger');dot.classList.add('danger');}
+  else if(rem<=180){el.classList.add('warn');dot.classList.add('warn');}
+}
+
+function norm(s){return s.replace(/\s|　/g,'').toLowerCase()}
+
+function submit(timeout=false){
+  if(done)return;done=true;
+  clearInterval(tmr);
+  document.querySelectorAll('.blank').forEach(el=>{el.setAttribute('readonly','');el.style.pointerEvents='none'});
+  document.getElementById('subbtn').disabled=true;
+
+  const all=getAllBlanks();let ok=0;const wrong=[];
+  all.forEach(b=>{
+    const el=document.getElementById(b.id);
+    if(norm(el?.value||'')===norm(b.ans)){ok++;el?.classList.add('ok');}
+    else{el?.classList.add('no');wrong.push({label:b.label,your:el?.value||'（未填）',ans:b.ans});}
+  });
+
+  const total=all.length,elapsed=Math.round((new Date()-t0)/1000);
+  const pct=Math.round(ok/total*100),tt=Math.floor(elapsed/60)+':'+String(elapsed%60).padStart(2,'0');
+
+  document.getElementById('exam').style.display='none';
+  document.getElementById('result').style.display='flex';
+  document.getElementById('rscore').textContent=ok;
+  document.getElementById('rden').textContent='/ '+total+' 題';
+
+  const ge=document.getElementById('rgrade');
+  if(pct===100){ge.textContent='S 全對！';ge.className='rgrade gs';}
+  else if(pct>=80){ge.textContent='A 優秀';ge.className='rgrade ga';}
+  else if(pct>=60){ge.textContent='B 及格';ge.className='rgrade gb';}
+  else{ge.textContent='C 需加強';ge.className='rgrade gc';}
+
+  document.getElementById('rbd').innerHTML=`
+    <div class="brow"><span class="blbl">試卷版本</span><span class="bval">版本 B</span></div>
+    <div class="brow"><span class="blbl">答對題數</span><span class="bval" style="color:var(--green)">${ok} 題</span></div>
+    <div class="brow"><span class="blbl">答錯題數</span><span class="bval" style="color:var(--red)">${total-ok} 題</span></div>
+    <div class="brow"><span class="blbl">正確率</span><span class="bval">${pct}%</span></div>
+    <div class="brow"><span class="blbl">作答時間</span><span class="bval">${tt}</span></div>
+    ${timeout?'<div class="brow"><span class="blbl">狀態</span><span class="bval" style="color:var(--yellow)">時間到自動送出</span></div>':''}`;
+
+  if(wrong.length>0){
+    document.getElementById('rcorr').style.display='block';
+    document.getElementById('corrlist').innerHTML=wrong.map(w=>`
+      <div class="ci"><span class="cq">${w.label}</span>
+      <span class="cy">✗ ${w.your}</span>
+      <span style="color:var(--text3)">→</span>
+      <span class="ca">✓ ${w.ans}</span></div>`).join('');
+  }
+  saveResult(examName,VER,ok,total,pct,tt,elapsed,wrong,timeout);
+}
+
+async function saveResult(name,ver,ok,total,pct,tt,elapsed,wrong,timeout){
+  const sn=document.getElementById('sn');
+  sn.textContent='儲存中…';
+  try{
+    const d={name,ver,correct:ok,total,pct,timeTaken:tt,elapsedSec:elapsed,
+      timeout,wrong,submittedAt:new Date().toISOString(),
+      grade:pct===100?'S':pct>=80?'A':pct>=60?'B':'C'};
+    const res=await fetch(FB_URL+'/results.json',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(d)
+    });
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    sn.textContent='✓ 成績已儲存，老師可在後台查看';sn.style.color='var(--green)';
+  }catch(e){
+    sn.textContent='儲存失敗：'+e.message;sn.style.color='var(--red)';
+  }
+}
+</script>
+</body>
+</html>

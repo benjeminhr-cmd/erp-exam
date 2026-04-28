@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>後台管理｜企業流程測驗</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7F3EE;
+  --surface:#FFFFFF;
+  --surface2:#FAF7F4;
+  --border:#E4D8C8;
+  --border2:#D0BFA8;
+  --accent:#D4A574;
+  --accent-d:#B8895A;
+  --accent-l:rgba(212,165,116,.1);
+  --accent-l2:rgba(212,165,116,.18);
+  --text:#1C1714;
+  --text2:#6B5E52;
+  --text3:#9E8E80;
+  --green:#2D8A4E;--greenl:rgba(45,138,78,.1);
+  --red:#C0392B;--redl:rgba(192,57,43,.1);
+  --blue:#2563EB;--bluel:rgba(37,99,235,.08);
+  --yellow:#B45309;--yellowl:rgba(180,83,9,.1);
+  --purple:#6D28D9;
+  --r:8px;--ff:'Noto Sans TC',sans-serif;--mono:'DM Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--ff);min-height:100vh}
+
+.header{
+  background:var(--surface);border-bottom:1px solid var(--border);
+  padding:.85rem 2rem;display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:50;
+  box-shadow:0 1px 8px rgba(180,140,90,.08);
+}
+.hd-left{display:flex;align-items:center;gap:1rem}
+.logo{
+  font-family:var(--mono);font-size:13px;color:var(--accent-d);
+  letter-spacing:.12em;font-weight:500;
+}
+.admin-badge{
+  font-size:11px;padding:3px 11px;border-radius:20px;
+  background:rgba(109,40,217,.07);color:var(--purple);
+  border:1px solid rgba(109,40,217,.2);letter-spacing:.05em;font-weight:500;
+}
+.hd-right{display:flex;gap:.6rem;align-items:center}
+.last-up{font-size:11px;color:var(--text3);font-family:var(--mono)}
+.hbtn{
+  padding:6px 14px;background:var(--surface);border:1px solid var(--border2);
+  color:var(--text2);font-family:var(--ff);font-size:12px;font-weight:500;
+  border-radius:var(--r);cursor:pointer;transition:all .18s;
+}
+.hbtn:hover{border-color:var(--accent);color:var(--accent-d);background:var(--accent-l)}
+.hbtn.red:hover{border-color:var(--red);color:var(--red);background:var(--redl)}
+.hbtn.grn:hover{border-color:var(--green);color:var(--green);background:var(--greenl)}
+
+.body{max-width:1160px;margin:0 auto;padding:2rem 1.5rem}
+
+/* tabs */
+.tab-row{display:flex;gap:.5rem;margin-bottom:2rem;padding-bottom:1rem;border-bottom:1px solid var(--border)}
+.tab{
+  padding:7px 20px;border-radius:20px;border:1px solid var(--border2);
+  background:var(--surface);color:var(--text2);font-family:var(--ff);
+  font-size:13px;cursor:pointer;transition:all .18s;font-weight:500;
+}
+.tab:hover{border-color:var(--accent);color:var(--accent-d)}
+.tab.act{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(212,165,116,.35)}
+
+/* stats */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin-bottom:2rem}
+.scard{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:12px;padding:1.25rem;
+  box-shadow:0 1px 4px rgba(180,140,90,.06);
+}
+.sv{font-family:var(--mono);font-size:28px;font-weight:500;color:var(--accent-d)}
+.sl{font-size:12px;color:var(--text3);margin-top:4px}
+
+/* analysis */
+.section-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:12px;margin-bottom:1.5rem;
+  box-shadow:0 1px 4px rgba(180,140,90,.06);overflow:hidden;
+}
+.sc-head{
+  padding:.875rem 1.25rem;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--surface2);
+}
+.sc-title{font-size:14px;font-weight:700;color:var(--text)}
+.sc-sub{font-size:12px;color:var(--text3)}
+.ag{padding:1.25rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.trow{
+  background:var(--surface2);border-radius:var(--r);padding:.65rem .9rem;
+  border:1px solid var(--border);
+}
+.tname{font-size:12px;color:var(--text2)}
+.tstat{font-family:var(--mono);font-size:13px;font-weight:600}
+.tbarw{width:100%;height:3px;background:var(--border);border-radius:2px;margin-top:5px}
+.tbar{height:100%;border-radius:2px;transition:width .45s}
+.tmeta{font-size:10px;color:var(--text3);margin-top:3px}
+
+/* table */
+.table-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:12px;overflow:hidden;margin-bottom:2rem;
+  box-shadow:0 1px 4px rgba(180,140,90,.06);
+}
+.th-row{
+  padding:.875rem 1.25rem;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--surface2);
+}
+.th-title{font-size:14px;font-weight:700;color:var(--text)}
+.th-sub{font-size:12px;color:var(--text3);margin-top:2px}
+
+.filter-bar{
+  display:flex;gap:.5rem;align-items:center;padding:.6rem 1.25rem;
+  border-bottom:1px solid var(--border);font-size:12px;color:var(--text3);flex-wrap:wrap;
+}
+.fbtn{
+  padding:3px 10px;border-radius:20px;border:1px solid var(--border);
+  background:transparent;color:var(--text3);font-size:11px;cursor:pointer;
+  font-family:var(--ff);transition:all .15s;font-weight:500;
+}
+.fbtn:hover{border-color:var(--accent);color:var(--accent-d)}
+.fbtn.act{border-color:var(--accent);color:var(--accent-d);background:var(--accent-l)}
+
+table{width:100%;border-collapse:collapse}
+thead tr{background:var(--surface2)}
+th{
+  padding:.7rem 1.1rem;text-align:left;font-size:11px;
+  font-weight:600;color:var(--text3);letter-spacing:.06em;
+  text-transform:uppercase;white-space:nowrap;border-bottom:1px solid var(--border);
+}
+td{padding:.8rem 1.1rem;font-size:13px;border-top:1px solid var(--border)}
+tr:hover td{background:#FDFAF7}
+.name-cell{font-weight:600;color:var(--text)}
+.score-c{font-family:var(--mono);font-weight:600}
+.pct-wrap{display:flex;align-items:center;gap:8px}
+.pct-bar{height:5px;background:var(--border);border-radius:3px;width:72px;flex-shrink:0}
+.pct-f{height:100%;border-radius:3px}
+.gpill{
+  display:inline-block;padding:2px 10px;border-radius:20px;
+  font-size:11px;font-weight:700;letter-spacing:.05em;
+}
+.gS{background:var(--greenl);color:var(--green);border:1px solid rgba(45,138,78,.25)}
+.gA{background:var(--accent-l);color:var(--accent-d);border:1px solid rgba(212,165,116,.3)}
+.gB{background:var(--yellowl);color:var(--yellow);border:1px solid rgba(180,83,9,.25)}
+.gC{background:var(--redl);color:var(--red);border:1px solid rgba(192,57,43,.25)}
+.vpill{
+  display:inline-block;padding:2px 10px;border-radius:20px;
+  font-size:11px;font-weight:700;letter-spacing:.06em;
+}
+.vA{background:var(--accent-l);color:var(--accent-d);border:1px solid rgba(212,165,116,.35)}
+.vB{background:var(--bluel);color:var(--blue);border:1px solid rgba(37,99,235,.25)}
+.tc{color:var(--text3);font-family:var(--mono);font-size:12px}
+.to-badge{
+  font-size:10px;color:var(--yellow);border:1px solid rgba(180,83,9,.25);
+  background:var(--yellowl);padding:1px 6px;border-radius:10px;margin-left:4px;
+}
+.dbtn{
+  padding:3px 12px;background:transparent;border:1px solid var(--border2);
+  color:var(--text2);font-size:11px;border-radius:var(--r);
+  cursor:pointer;font-family:var(--ff);transition:all .15s;font-weight:500;
+}
+.dbtn:hover{border-color:var(--accent);color:var(--accent-d);background:var(--accent-l)}
+
+/* modal */
+.modal-ov{
+  display:none;position:fixed;inset:0;background:rgba(28,23,20,.45);
+  z-index:200;align-items:center;justify-content:center;padding:1rem;
+  backdrop-filter:blur(3px);
+}
+.modal-ov.open{display:flex}
+.modal{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:14px;padding:2rem;width:100%;max-width:540px;
+  max-height:82vh;overflow-y:auto;
+  box-shadow:0 12px 40px rgba(28,23,20,.18);
+}
+.modal-title{font-size:16px;font-weight:700;margin-bottom:1.5rem;color:var(--text)}
+.mrow{
+  display:flex;justify-content:space-between;font-size:13px;
+  padding:.5rem 0;border-bottom:1px solid var(--border);
+}
+.mrow:last-child{border-bottom:none}
+.mlbl{color:var(--text2)}
+.wi{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:var(--r);padding:.75rem 1rem;margin-bottom:.5rem;font-size:12px;
+}
+.cbtn{
+  margin-top:1.5rem;padding:9px 24px;background:transparent;
+  border:1.5px solid var(--border2);color:var(--text2);font-family:var(--ff);
+  border-radius:var(--r);cursor:pointer;font-weight:500;transition:all .18s;
+}
+.cbtn:hover{border-color:var(--accent);color:var(--accent-d)}
+
+.empty{padding:4rem 2rem;text-align:center;color:var(--text3);font-size:14px;line-height:2}
+.empty-icon{font-size:40px;margin-bottom:.75rem;opacity:.4}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="hd-left">
+    <div class="logo">ERP EXAM</div>
+    <div class="admin-badge">後台管理</div>
+  </div>
+  <div class="hd-right">
+    <span class="last-up" id="last-up">—</span>
+    <button class="hbtn grn" onclick="exportCSV()">匯出 CSV</button>
+    <button class="hbtn red" onclick="clearAll()">清除資料</button>
+    <button class="hbtn" onclick="load()"><span id="rspin" style="display:inline-block">↺</span> 重新整理</button>
+  </div>
+</div>
+
+<div class="body">
+
+  <!-- version tabs -->
+  <div class="tab-row">
+    <button class="tab act" id="tab-all" onclick="setTab('all')">全部考生</button>
+    <button class="tab" id="tab-A" onclick="setTab('A')">版本 A</button>
+    <button class="tab" id="tab-B" onclick="setTab('B')">版本 B</button>
+  </div>
+
+  <!-- stats -->
+  <div class="stats-grid">
+    <div class="scard"><div class="sv" id="st-n">—</div><div class="sl">作答人數</div></div>
+    <div class="scard"><div class="sv" id="st-avg">—</div><div class="sl">平均正確率</div></div>
+    <div class="scard"><div class="sv" id="st-best">—</div><div class="sl">最高分</div></div>
+    <div class="scard"><div class="sv" id="st-pass">—</div><div class="sl">及格率（≥60%）</div></div>
+    <div class="scard"><div class="sv" id="st-perf">—</div><div class="sl">滿分人數</div></div>
+    <div class="scard"><div class="sv" id="st-avgt">—</div><div class="sl">平均作答時間</div></div>
+  </div>
+
+  <!-- analysis -->
+  <div class="section-card">
+    <div class="sc-head">
+      <div>
+        <div class="sc-title">各題答錯率分析</div>
+        <div class="sc-sub">依目前選擇的版本篩選 — 紅色代表高錯誤率，需加強</div>
+      </div>
+    </div>
+    <div class="ag" id="ag"><div style="padding:2rem;color:var(--text3);font-size:13px">載入中…</div></div>
+  </div>
+
+  <!-- table -->
+  <div class="table-card">
+    <div class="th-row">
+      <div>
+        <div class="th-title">考生成績一覽</div>
+        <div class="th-sub">點「明細」查看每位考生的錯誤詳情</div>
+      </div>
+    </div>
+    <div class="filter-bar">
+      排序：
+      <button class="fbtn act" id="fs-time" onclick="setSort('time')">最新</button>
+      <button class="fbtn" id="fs-score" onclick="setSort('score')">分數高→低</button>
+      <button class="fbtn" id="fs-name" onclick="setSort('name')">姓名</button>
+    </div>
+    <div id="tbl"></div>
+  </div>
+
+</div>
+
+<!-- modal -->
+<div class="modal-ov" id="modal" onclick="closeMod(event)">
+  <div class="modal">
+    <div class="modal-title" id="modal-title">—</div>
+    <div id="modal-body"></div>
+    <button class="cbtn" onclick="closeMod()">關閉</button>
+  </div>
+</div>
+
+<script>
+const QLABELS={
+  A:[
+    '進貨 步驟1：對應系統','進貨 步驟3：庫存方向','進貨 步驟3：帳款系統',
+    '進貨 步驟4：產生單據','進貨 步驟6：產生傳票',
+    '銷貨 步驟1：外部平台','銷貨 步驟1：內部系統','銷貨 步驟3：帳款系統',
+    '銷貨 步驟4：連動系統','銷貨 步驟5：產生傳票',
+    '銷退 步驟1：來源平台','銷退 步驟2：庫存方向','銷退 步驟4：帳款系統',
+    '進退 步驟6：處理系統','進退 步驟6：庫存方向','進退 步驟8：帳款系統',
+  ],
+  B:[
+    '進貨 步驟2：對應系統','進貨 步驟3：庫存系統','進貨 步驟5：帳款系統',
+    '進貨 步驟5：發票系統','進貨 步驟6：結帳帳冊',
+    '銷貨 步驟1：第三方平台','銷貨 步驟2：帳款系統','銷貨 步驟3：發票系統',
+    '銷貨 步驟4：庫存系統','銷貨 步驟6：帳款系統',
+    '銷退 步驟2：訂單系統','銷退 步驟3：發票系統','銷退 步驟4：結帳帳冊',
+    '進退 步驟6：庫存系統','進退 步驟7：發票系統','進退 步驟8：結帳帳冊',
+  ]
+};
+
+let allResults=[],curTab='all',curSort='time';
+
+const FB_URL='https://benjemin-599aa-default-rtdb.asia-southeast1.firebasedatabase.app';
+
+async function load(){
+  const sp=document.getElementById('rspin');
+  sp.style.animation='spin .65s linear infinite';
+  try{
+    const res=await fetch(FB_URL+'/results.json');
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    const data=await res.json();
+    const items=[];
+    if(data){
+      Object.entries(data).forEach(([key,val])=>{
+        if(val&&typeof val==='object')items.push({key,...val});
+      });
+    }
+    allResults=items;renderAll();
+    document.getElementById('last-up').textContent='更新於 '+new Date().toLocaleTimeString('zh-TW');
+  }catch(e){
+    document.getElementById('tbl').innerHTML='<div class="empty">讀取失敗：'+e.message+'</div>';
+  }
+  sp.style.animation='';
+}
+
+function filtered(){
+  if(curTab==='all')return allResults;
+  return allResults.filter(r=>r.ver===curTab);
+}
+
+function setTab(t){
+  curTab=t;
+  ['all','A','B'].forEach(x=>document.getElementById('tab-'+x).classList.toggle('act',x===t));
+  renderAll();
+}
+function setSort(s){
+  curSort=s;
+  ['time','score','name'].forEach(x=>document.getElementById('fs-'+x)?.classList.toggle('act',x===s));
+  renderTable();
+}
+
+function renderAll(){
+  const d=filtered(),n=d.length;
+  document.getElementById('st-n').textContent=n;
+  if(n===0){
+    ['st-avg','st-best','st-pass','st-perf','st-avgt'].forEach(id=>document.getElementById(id).textContent='—');
+    document.getElementById('ag').innerHTML='<div style="padding:2rem;color:var(--text3);font-size:13px">尚無資料</div>';
+    document.getElementById('tbl').innerHTML='<div class="empty"><div class="empty-icon">📋</div>尚無考生資料<br><span style="font-size:12px">等待考生完成測驗後，成績將自動出現</span></div>';
+    return;
+  }
+  const avgP=Math.round(d.reduce((a,r)=>a+r.pct,0)/n);
+  const best=Math.max(...d.map(r=>r.correct));
+  const pass=d.filter(r=>r.pct>=60).length;
+  const perf=d.filter(r=>r.correct===r.total).length;
+  const avgSec=Math.round(d.reduce((a,r)=>a+(r.elapsedSec||0),0)/n);
+  const avgT=Math.floor(avgSec/60)+':'+String(avgSec%60).padStart(2,'0');
+  const tot=d[0]?.total||16;
+
+  document.getElementById('st-avg').textContent=avgP+'%';
+  document.getElementById('st-best').textContent=best+'/'+tot;
+  document.getElementById('st-pass').textContent=Math.round(pass/n*100)+'%';
+  document.getElementById('st-perf').textContent=perf+' 人';
+  document.getElementById('st-avgt').textContent=avgT;
+
+  renderAnalysis(d);
+  renderTable();
+}
+
+function renderAnalysis(d){
+  const n=d.length;
+  // pick label set: if mixed, show version A labels as default; if single version show that
+  const labels=curTab==='B'?QLABELS.B:QLABELS.A;
+  const wmap={};
+  d.forEach(r=>(r.wrong||[]).forEach(w=>{wmap[w.label]=(wmap[w.label]||0)+1;}));
+
+  const ag=document.getElementById('ag');
+  if(n===0){ag.innerHTML='<div style="padding:2rem;color:var(--text3);font-size:13px">尚無資料</div>';return;}
+
+  // if mixed (all), build combined unique labels
+  const displayLabels=curTab==='all'
+    ? [...new Set([...QLABELS.A,...QLABELS.B])]
+    : labels;
+
+  ag.innerHTML=displayLabels.map(lbl=>{
+    const cnt=wmap[lbl]||0;
+    const rate=n>0?Math.round(cnt/n*100):0;
+    const col=rate>=60?'var(--red)':rate>=35?'var(--yellow)':'var(--green)';
+    return `<div><div class="trow">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span class="tname">${lbl}</span>
+        <span class="tstat" style="color:${col}">${rate}%</span>
+      </div>
+      <div class="tbarw"><div class="tbar" style="width:${rate}%;background:${col}"></div></div>
+      <div class="tmeta">${cnt} / ${n} 人答錯</div>
+    </div></div>`;
+  }).join('');
+}
+
+function renderTable(){
+  let d=[...filtered()];
+  if(curSort==='score')d.sort((a,b)=>b.pct-a.pct||b.correct-a.correct);
+  else if(curSort==='name')d.sort((a,b)=>a.name.localeCompare(b.name,'zh-TW'));
+  else d.sort((a,b)=>new Date(b.submittedAt)-new Date(a.submittedAt));
+
+  if(!d.length){
+    document.getElementById('tbl').innerHTML='<div class="empty">目前篩選條件無資料</div>';
+    return;
+  }
+
+  document.getElementById('tbl').innerHTML=`<table>
+  <thead><tr>
+    <th>#</th><th>姓名</th><th>版本</th><th>分數</th><th>正確率</th>
+    <th>等級</th><th>作答時間</th><th>送出時間</th><th>明細</th>
+  </tr></thead>
+  <tbody>${d.map((r,i)=>{
+    const pc=r.pct>=80?'var(--green)':r.pct>=60?'var(--yellow)':'var(--red)';
+    const dt=new Date(r.submittedAt);
+    const dts=dt.toLocaleDateString('zh-TW',{month:'2-digit',day:'2-digit'})+' '+dt.toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'});
+    // safe JSON for onclick
+    const rj=encodeURIComponent(JSON.stringify(r));
+    return `<tr>
+      <td style="color:var(--text3);font-family:var(--mono);font-size:12px">${i+1}</td>
+      <td class="name-cell">${r.name}</td>
+      <td><span class="vpill v${r.ver||'A'}">${r.ver||'A'}</span></td>
+      <td class="score-c" style="color:${pc}">${r.correct}/${r.total}</td>
+      <td><div class="pct-wrap">
+        <div class="pct-bar"><div class="pct-f" style="width:${r.pct}%;background:${pc}"></div></div>
+        <span style="font-family:var(--mono);font-size:12px;font-weight:600;color:${pc}">${r.pct}%</span>
+      </div></td>
+      <td><span class="gpill g${r.grade}">${r.grade}</span></td>
+      <td class="tc">${r.timeTaken||'—'}${r.timeout?'<span class="to-badge">時間到</span>':''}</td>
+      <td class="tc">${dts}</td>
+      <td><button class="dbtn" onclick="showD('${rj}')">明細</button></td>
+    </tr>`;
+  }).join('')}</tbody></table>`;
+}
+
+function showD(encoded){
+  const r=JSON.parse(decodeURIComponent(encoded));
+  document.getElementById('modal-title').textContent=r.name+' 的答題明細';
+  const w=r.wrong||[];
+  document.getElementById('modal-body').innerHTML=`
+    <div class="mrow"><span class="mlbl">試卷版本</span><span class="vpill v${r.ver||'A'}">${r.ver||'A'}</span></div>
+    <div class="mrow"><span class="mlbl">分數</span><span style="font-family:var(--mono);font-weight:600;color:var(--accent-d)">${r.correct}/${r.total}（${r.pct}%）</span></div>
+    <div class="mrow"><span class="mlbl">等級</span><span class="gpill g${r.grade}">${r.grade}</span></div>
+    <div class="mrow"><span class="mlbl">作答時間</span><span style="font-family:var(--mono)">${r.timeTaken||'—'}</span></div>
+    <div class="mrow" style="margin-bottom:1rem"><span class="mlbl">送出方式</span><span style="color:${r.timeout?'var(--yellow)':'var(--text3)'}">${r.timeout?'時間到自動送出':'手動送出'}</span></div>
+    ${w.length===0
+      ?'<div style="padding:1rem;text-align:center;color:var(--green);font-weight:600">🎉 全部答對！</div>'
+      :'<div style="font-size:12px;color:var(--text3);margin-bottom:.5rem">答錯的題目（共 '+w.length+' 題）：</div>'
+        +w.map(x=>`<div class="wi">
+          <div style="color:var(--text3);margin-bottom:4px;font-size:11px">${x.label}</div>
+          <div style="display:flex;gap:.75rem;align-items:center">
+            <span style="color:var(--red);font-family:var(--mono);font-size:12px">✗ ${x.your}</span>
+            <span style="color:var(--text3)">→</span>
+            <span style="color:var(--green);font-family:var(--mono);font-size:12px">✓ ${x.ans}</span>
+          </div></div>`).join('')}`;
+  document.getElementById('modal').classList.add('open');
+}
+
+function closeMod(e){
+  if(!e||e.target===document.getElementById('modal'))
+    document.getElementById('modal').classList.remove('open');
+}
+
+async function clearAll(){
+  if(!confirm('確定清除'+(curTab==='all'?'所有':'版本 '+curTab+' 的')+'考生資料？此操作無法復原。'))return;
+  try{
+    const targets=filtered();
+    for(const r of targets){
+      await fetch(FB_URL+'/results/'+r.key+'.json',{method:'DELETE'});
+    }
+    allResults=allResults.filter(r=>!targets.find(t=>t.key===r.key));
+    renderAll();
+    document.getElementById('last-up').textContent='已清除 '+new Date().toLocaleTimeString('zh-TW');
+  }catch(e){alert('清除失敗：'+e.message)}
+}
+
+function exportCSV(){
+  const d=filtered();
+  if(!d.length){alert('目前篩選條件無資料可匯出');return;}
+  const hdr=['姓名','版本','分數','滿分','正確率','等級','作答時間','送出時間','是否時間到','答錯題目'];
+  const rows=d.map(r=>[
+    r.name,r.ver||'A',r.correct,r.total,r.pct+'%',r.grade,
+    r.timeTaken||'—',new Date(r.submittedAt).toLocaleString('zh-TW'),
+    r.timeout?'是':'否',
+    (r.wrong||[]).map(w=>w.label+'：你答「'+w.your+'」→ 正確「'+w.ans+'」').join(' | ')
+  ]);
+  const csv=[hdr,...rows].map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'}));
+  a.download='測驗成績'+(curTab==='all'?'_全部':'_版本'+curTab)+'_'+new Date().toLocaleDateString('zh-TW')+'.csv';
+  a.click();
+}
+
+load();
+setInterval(load,30000);
+</script>
+</body>
+</html>
